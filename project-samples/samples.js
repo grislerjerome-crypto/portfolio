@@ -95,13 +95,79 @@ function closeDetail(){dialog.close();}
 dialog.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const focusable=[...dialog.querySelectorAll('button:not([disabled]),a[href],select,input,summary,[tabindex="0"]')].filter(el=>el.getClientRects().length);const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}});
 $('#dialog-close').addEventListener('click',closeDetail);dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');if(opener&&opener.isConnected)opener.focus();});dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDetail();}});
 const stepsHTML=steps=>'<ol class="steps">'+steps.map(s=>'<li><strong>'+esc(s[0])+'</strong>'+esc(s[1])+'</li>').join('')+'</ol>';
-let storeIndex=0,storeView='live';
+// One timer; independent pause reasons prevent hover/focus races.
+const STORE_INTERVAL=3000;
+const storeShell=$('.live-store-showcase');
+const storeMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let storeIndex=0,storeTimer=null,storeHovered=false,storeFocused=false,storeVisible=false;
+let storeUserPaused=storeMotion.matches;
+let storeAnimations=[];
 $('#store-dots').innerHTML=LIVE_STORES.map((s,i)=>'<button type="button" data-store="'+i+'" aria-label="Show '+esc(s.name)+'" aria-pressed="'+(i===0)+'"></button>').join('');
-function renderStore(){const s=LIVE_STORES[storeIndex],live=storeView==='live';$('#store-index').textContent=String(storeIndex+1).padStart(2,'0')+' / '+String(LIVE_STORES.length).padStart(2,'0');$('#live-store-heading').textContent=s.name;$('#store-domain').textContent=s.domain+' ↗';$('#store-domain').href=s.url;$('#store-counter').textContent=String(storeIndex+1).padStart(2,'0')+' / '+String(LIVE_STORES.length).padStart(2,'0');$('#store-live-tab').setAttribute('aria-pressed',String(live));$('#store-backend-tab').setAttribute('aria-pressed',String(!live));$('#backend-status').textContent=live?'Live homepage preview. The next store loads automatically every 2 seconds.':'Backend image will be added when supplied.';$('#store-image-link').hidden=!live;$('#backend-placeholder').hidden=live;$('#store-image-link').href=s.url;$('#store-image-link').setAttribute('aria-label','Open '+s.name+' live store');$('#store-browser-label').textContent=s.domain.toUpperCase()+' / LIVE HOMEPAGE';$('#store-image').src='assets/live-stores/'+s.image;$('#store-image').alt=s.name+' live store navigation, hero and homepage features';$('#backend-placeholder-title').textContent=s.name;document.querySelectorAll('[data-store]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===storeIndex)));const upcoming=LIVE_STORES[(storeIndex+1)%LIVE_STORES.length];new Image().src='assets/live-stores/'+upcoming.image;}
-let storeTimer=null,storePaused=false;
-function scheduleStore(){clearTimeout(storeTimer);if(storePaused||document.hidden||storeView!=='live')return;storeTimer=setTimeout(()=>changeStore(1),2000);}
-function changeStore(d){const shell=$('.live-store-showcase');shell.classList.add('is-changing');clearTimeout(storeTimer);setTimeout(()=>{storeIndex=(storeIndex+d+LIVE_STORES.length)%LIVE_STORES.length;storeView='live';renderStore();requestAnimationFrame(()=>shell.classList.remove('is-changing'));scheduleStore();},180);}
-$('#store-prev').addEventListener('click',()=>changeStore(-1));$('#store-next').addEventListener('click',()=>changeStore(1));$('#store-live-tab').addEventListener('click',()=>{storeView='live';renderStore();scheduleStore();});$('#store-backend-tab').addEventListener('click',()=>{storeView='backend';renderStore();clearTimeout(storeTimer);});document.querySelectorAll('[data-store]').forEach(b=>b.addEventListener('click',()=>{storeIndex=Number(b.dataset.store);storeView='live';renderStore();scheduleStore();}));const storeShell=$('.live-store-showcase');storeShell.addEventListener('mouseenter',()=>{storePaused=true;clearTimeout(storeTimer);});storeShell.addEventListener('mouseleave',()=>{storePaused=false;scheduleStore();});storeShell.addEventListener('focusin',()=>{storePaused=true;clearTimeout(storeTimer);});storeShell.addEventListener('focusout',e=>{if(!storeShell.contains(e.relatedTarget)){storePaused=false;scheduleStore();}});document.addEventListener('visibilitychange',scheduleStore);renderStore();scheduleStore();
+function renderStore(){
+  const s=LIVE_STORES[storeIndex];
+  const count=String(storeIndex+1).padStart(2,'0')+' / '+String(LIVE_STORES.length).padStart(2,'0');
+  $('#store-index').textContent=count;
+  $('#store-counter').textContent=count;
+  $('#store-title').textContent=s.name;
+  $('#store-domain').textContent=s.domain+' ↗';
+  $('#store-domain').href=s.url;
+  $('#store-image-link').href=s.url;
+  $('#store-image-link').setAttribute('aria-label','Visit '+s.name+' (opens in a new tab)');
+  $('#store-browser-label').textContent=s.domain;
+  $('#store-image').src='assets/live-stores/'+s.image;
+  $('#store-image').alt=s.name+' homepage screenshot';
+  for(const [side,offset] of [['prev',-1],['next',1]]){
+    const adjacent=LIVE_STORES[(storeIndex+offset+LIVE_STORES.length)%LIVE_STORES.length];
+    $('#store-'+side+'-image').src='assets/live-stores/'+adjacent.image;
+    $('#store-'+side+'-name').textContent=adjacent.name;
+    $('#store-preview-'+side).setAttribute('aria-label',(offset<0?'Previous':'Next')+' store: '+adjacent.name);
+  }
+  document.querySelectorAll('[data-store]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===storeIndex)));
+}
+function scheduleStore(){
+  clearTimeout(storeTimer);storeTimer=null;
+  $('#store-pause').textContent=storeUserPaused?'Resume autoplay':'Pause autoplay';
+  $('#store-pause').setAttribute('aria-pressed',String(storeUserPaused));
+  if(storeUserPaused||storeHovered||storeFocused||!storeVisible||document.hidden||storeShell.closest('[hidden]'))return;
+  storeTimer=setTimeout(()=>changeStore(1,false),STORE_INTERVAL);
+}
+function changeStore(delta,manual=true){
+  storeAnimations.forEach(a=>a.cancel());storeAnimations=[];
+  storeIndex=(storeIndex+delta+LIVE_STORES.length)%LIVE_STORES.length;
+  renderStore();
+  if(!storeMotion.matches){
+    const direction=delta<0?-1:1;
+    const card=$('#store-image-link');
+    const resting=getComputedStyle(card).transform;
+    storeAnimations.push(card.animate([
+      {transform:'translateX('+direction*12+'%) translateZ(-180px) rotateY('+direction*-18+'deg) rotateZ('+direction*2+'deg)',opacity:.35},
+      {transform:resting,opacity:1}
+    ],{duration:650,easing:'cubic-bezier(.2,.75,.2,1)'}));
+    for(const side of ['prev','next']){
+      const preview=$('#store-preview-'+side);
+      storeAnimations.push(preview.animate([{opacity:.2,filter:'brightness(.4)'},{opacity:1,filter:getComputedStyle(preview).filter}],{duration:700,easing:'ease-out'}));
+    }
+  }
+  if(manual)$('#store-announcement').textContent=LIVE_STORES[storeIndex].name+', store '+(storeIndex+1)+' of '+LIVE_STORES.length;
+  scheduleStore();
+}
+for(const side of ['prev','next'])for(const id of ['#store-'+side,'#store-preview-'+side])$(id).addEventListener('click',()=>changeStore(side==='prev'?-1:1));
+document.querySelectorAll('[data-store]').forEach(b=>b.addEventListener('click',()=>changeStore(Number(b.dataset.store)-storeIndex)));
+$('#store-pause').addEventListener('click',()=>{storeUserPaused=!storeUserPaused;scheduleStore();});
+storeShell.addEventListener('keydown',e=>{
+  const delta={ArrowLeft:-1,ArrowRight:1,Home:-storeIndex,End:LIVE_STORES.length-1-storeIndex}[e.key];
+  if(delta===undefined||e.altKey||e.ctrlKey||e.metaKey)return;
+  e.preventDefault();changeStore(delta);
+});
+storeShell.addEventListener('mouseenter',()=>{storeHovered=true;scheduleStore();});
+storeShell.addEventListener('mouseleave',()=>{storeHovered=false;scheduleStore();});
+storeShell.addEventListener('focusin',()=>{storeFocused=true;scheduleStore();});
+storeShell.addEventListener('focusout',e=>{storeFocused=storeShell.contains(e.relatedTarget);scheduleStore();});
+document.addEventListener('visibilitychange',scheduleStore);
+storeMotion.addEventListener('change',e=>{if(e.matches){storeUserPaused=true;storeAnimations.forEach(a=>a.cancel());}scheduleStore();});
+new IntersectionObserver(entries=>{storeVisible=entries[0].isIntersecting;scheduleStore();},{threshold:0}).observe(storeShell);
+new MutationObserver(scheduleStore).observe(storeShell.closest('[data-category]'),{attributes:true,attributeFilter:['hidden']});
+renderStore();scheduleStore();
 $('#role-grid').innerHTML=ROLES.map((r,i)=>'<article class="role-card" data-role="'+esc(r.title)+'"><div class="role-top">'+(r.logo!=='mailchimp.svg'?'<img src="../assets/tool-logos/'+r.logo+'" alt="'+(r.logo==='zendesk.svg'?'Zendesk':r.logo==='canva.svg'?'Canva':'Shopify')+' logo" width="22" height="22" loading="lazy">':'<span>EMAIL</span>')+'</div><div class="role-body"><span class="badge">Sample data</span><h3>'+esc(r.title)+'</h3><p>'+esc(r.intro)+'</p><div class="role-artifact">'+r.rows.map(row=>'<div class="artifact-row"><span>'+esc(row[0])+'</span><b>'+esc(row[1])+'</b></div>').join('')+'</div><button class="text-link role-open" type="button" data-index="'+i+'">'+(r.extra==='support'?'Try the response demo':'Inspect the sample')+' ↗</button></div></article>').join('');
 const SUPPORT={email:'Subject: An update on your order\n\nHi there,\n\nThanks for reaching out. I understand you would like an update on your delivery. Once your order is verified, I will check the latest carrier information and explain the next step. If the scan history needs investigation, I will raise it with our fulfillment team and agree a follow-up time with you.\n\nThank you for your patience.',chat:'Hi! I can help check your delivery. Please use our secure order-verification process first. I will review the latest tracking update and explain what is confirmed. If we need the carrier to investigate, I will keep the ticket open and confirm the next update with you.',call:'Opening: Thanks for calling. I understand you are checking on a delivery.\nVerify: Follow the approved identity-check process.\nInvestigate: Ask permission to review the order and tracking.\nExplain: Share only confirmed information, not an unverified ETA.\nClose: Summarize the next action, owner and agreed follow-up window.'};
 function openRole(index){const r=ROLES[index];let extra='';if(r.extra==='support')extra='<label for="support-channel">Choose a support channel</label><select id="support-channel"><option value="email">Email response</option><option value="chat">Live chat response</option><option value="call">Call guide</option></select><div class="support-reply" id="support-reply" aria-live="polite"></div>';if(r.extra==='ads')extra='<div class="deliverable"><strong>Proposed creative A / Product-led still</strong><p>Headline: Make room for your everyday.<br>Body: A simple carryall for your daily essentials. Explore the Form & Field collection.<br>CTA: Shop now.<br>Visual: original tote illustration with a clean product crop. Fictional brand, not a live ad.</p><img class="expanded-image" src="assets/ad-concept.svg" alt="Original proposed Form and Field tote ad creative, concept only"></div>';if(r.extra==='analytics')extra='<label for="report-dataset">Inspect a synthetic reporting period</label><select id="report-dataset"><option value="0">Sample A: 3,000 sessions / 120 orders</option><option value="1">Sample B: 2,500 sessions / 85 orders</option></select><div class="support-reply" id="report-result" aria-live="polite"></div>';openDetail('<span class="badge">Sample data</span><h2 id="dialog-title">'+esc(r.title)+'</h2><p>'+esc(r.intro)+'</p>'+extra+stepsHTML(r.steps)+'<div class="deliverable"><strong>Deliverable & boundary</strong><p>'+esc(r.deliverable)+'</p></div>');if(r.extra==='support'){const update=()=>$('#support-reply').textContent=SUPPORT[$('#support-channel').value];$('#support-channel').addEventListener('change',update);update();}if(r.extra==='analytics'){const update=()=>{const d=$('#report-dataset').value==='0'?[120,3000]:[85,2500];$('#report-result').textContent=d[0]+' orders ÷ '+d[1].toLocaleString()+' sessions × 100 = '+(d[0]/d[1]*100).toFixed(2)+'% order/session ratio. Synthetic data, not a measured client result.';};$('#report-dataset').addEventListener('change',update);update();}}
