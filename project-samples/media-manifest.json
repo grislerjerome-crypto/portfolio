@@ -1,0 +1,893 @@
+{
+  "source_root": "Creatives",
+  "recursive_inventory_count": 53,
+  "nested_folders_found": [],
+  "counts": {
+    "excluded": 30,
+    "included": 23
+  },
+  "assets": [
+    {
+      "source": "withheld: local inventory asset 0",
+      "bytes": 216,
+      "id": 0,
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Internet shortcut, not portfolio media."
+    },
+    {
+      "source": "withheld: local inventory asset 1",
+      "bytes": 1304860,
+      "id": 1,
+      "dimensions": [
+        2603,
+        1633
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 2",
+      "bytes": 4716,
+      "id": 2,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Contains unverified revenue performance claim."
+    },
+    {
+      "source": "1769540844566.jpg",
+      "bytes": 6946,
+      "id": 3,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-3.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Search visibility and conversion",
+      "derivative_bytes": 8000
+    },
+    {
+      "source": "1770134611278.jpg",
+      "bytes": 6740,
+      "id": 4,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-4.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Ecommerce conversion",
+      "derivative_bytes": 7008
+    },
+    {
+      "source": "1770239231383.jpg",
+      "bytes": 5797,
+      "id": 5,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-5.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Shopify theme performance",
+      "derivative_bytes": 6434
+    },
+    {
+      "source": "1770407098994.jpg",
+      "bytes": 8361,
+      "id": 6,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-6.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Mobile first shopping",
+      "derivative_bytes": 9216
+    },
+    {
+      "source": "1772221759481.jpg",
+      "bytes": 6978,
+      "id": 7,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-7.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Retention before traffic",
+      "derivative_bytes": 7714
+    },
+    {
+      "source": "1789202002520.jpg",
+      "bytes": 7310,
+      "id": 8,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-8.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Customer trust",
+      "derivative_bytes": 8014
+    },
+    {
+      "source": "1789385674092.jpg",
+      "bytes": 7741,
+      "id": 9,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-9.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Mobile storefront experience",
+      "derivative_bytes": 8418
+    },
+    {
+      "source": "1790097991043.jpg",
+      "bytes": 7083,
+      "id": 10,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-10.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Search discovery",
+      "derivative_bytes": 7672
+    },
+    {
+      "source": "1790273071248.jpg",
+      "bytes": 7214,
+      "id": 11,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-11.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Customer relationships",
+      "derivative_bytes": 8036
+    },
+    {
+      "source": "withheld: local inventory asset 12",
+      "bytes": 7310,
+      "id": 12,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Duplicate customer trust creative (asset 8)."
+    },
+    {
+      "source": "1790698597788.jpg",
+      "bytes": 8120,
+      "id": 13,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-13.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Consistent store design",
+      "derivative_bytes": 8848
+    },
+    {
+      "source": "1791191564823.jpg",
+      "bytes": 7089,
+      "id": 14,
+      "dimensions": [
+        160,
+        160
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-14.webp",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Original small resolution preserved.",
+      "type": "image",
+      "title": "Website speed",
+      "derivative_bytes": 7550
+    },
+    {
+      "source": "withheld: local inventory asset 15",
+      "bytes": 49201781,
+      "id": 15,
+      "duration": 24.421354,
+      "streams": [
+        "video",
+        "audio"
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Alternate Ruffify edits; selected final named exports 21 and 22 instead."
+    },
+    {
+      "source": "withheld: local inventory asset 16",
+      "bytes": 27759365,
+      "id": 16,
+      "duration": 23.642667,
+      "streams": [
+        "video",
+        "audio"
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Alternate Ruffify edits; selected final named exports 21 and 22 instead."
+    },
+    {
+      "source": "withheld: local inventory asset 17",
+      "bytes": 12371235,
+      "id": 17,
+      "dimensions": [
+        3650,
+        2690
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 18",
+      "bytes": 332437,
+      "id": 18,
+      "dimensions": [
+        500,
+        504
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 19",
+      "bytes": 3892512,
+      "id": 19,
+      "dimensions": [
+        3425,
+        3918
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 20",
+      "bytes": 568592,
+      "id": 20,
+      "dimensions": [
+        794,
+        1768
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "RUFFIFY_Cat_Play_Balls_Balls_Only_Revised.mp4",
+      "bytes": 19289903,
+      "id": 21,
+      "duration": 23.0,
+      "streams": [
+        "video",
+        "audio"
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-21.mp4",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Silent web export; audio omitted to avoid publishing unreviewed speech or music.",
+      "poster": "assets/selected-media/creative-21-poster.webp",
+      "type": "video",
+      "title": "Ruffify play balls",
+      "derivative_bytes": 1934071
+    },
+    {
+      "source": "RUFFIFY_Wool_Cat_Mice_REAL_Footage_24s.mp4",
+      "bytes": 33821390,
+      "id": 22,
+      "duration": 24.4,
+      "streams": [
+        "video",
+        "audio"
+      ],
+      "category": "creatives",
+      "store": null,
+      "derivative": "assets/selected-media/creative-22.mp4",
+      "status": "included",
+      "reason": "Visually reviewed supplied creative. No campaign results or AI provenance claimed. Silent web export; audio omitted to avoid publishing unreviewed speech or music.",
+      "poster": "assets/selected-media/creative-22-poster.webp",
+      "type": "video",
+      "title": "Ruffify wool cat mice",
+      "derivative_bytes": 4208625
+    },
+    {
+      "source": "withheld: local inventory asset 23",
+      "bytes": 887014,
+      "id": 23,
+      "dimensions": [
+        3440,
+        1880
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 24",
+      "bytes": 87708,
+      "id": 24,
+      "dimensions": [
+        732,
+        823
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 25",
+      "bytes": 184458,
+      "id": 25,
+      "dimensions": [
+        1407,
+        841
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 26",
+      "bytes": 1087930,
+      "id": 26,
+      "dimensions": [
+        1897,
+        860
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Screenshot shows beaconlighting.us, not the existing beaconlighting.com.au store. Attribution requires clarification."
+    },
+    {
+      "source": "Screenshot 2026-11-27 005424.png",
+      "bytes": 427735,
+      "id": 27,
+      "dimensions": [
+        1915,
+        872
+      ],
+      "category": "commerce",
+      "store": "Liberty O2",
+      "derivative": "assets/selected-media/store-27.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains. Opaque redaction removes theme metadata or purchase notification.",
+      "title": "Liberty O2 theme workspace",
+      "crop": [
+        306,
+        56,
+        1876,
+        784
+      ],
+      "derivative_bytes": 20478,
+      "redaction": [
+        0,
+        575,
+        1570,
+        728
+      ]
+    },
+    {
+      "source": "Screenshot 2026-11-27 005536.png",
+      "bytes": 594289,
+      "id": 28,
+      "dimensions": [
+        1895,
+        850
+      ],
+      "category": "commerce",
+      "store": "Mercedesz Lajos",
+      "derivative": "assets/selected-media/store-28.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains. Opaque redaction removes theme metadata or purchase notification.",
+      "title": "Mercedesz Lajos theme workspace",
+      "crop": [
+        303,
+        55,
+        1857,
+        765
+      ],
+      "derivative_bytes": 39760,
+      "redaction": [
+        0,
+        560,
+        1554,
+        710
+      ]
+    },
+    {
+      "source": "Screenshot 2026-11-27 010016.png",
+      "bytes": 1803303,
+      "id": 29,
+      "dimensions": [
+        1903,
+        845
+      ],
+      "category": "commerce",
+      "store": "Premium Trends Shop",
+      "derivative": "assets/selected-media/store-29.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains.",
+      "title": "Premium Trends Shop theme workspace",
+      "crop": [
+        304,
+        54,
+        1864,
+        760
+      ],
+      "derivative_bytes": 143840
+    },
+    {
+      "source": "withheld: local inventory asset 30",
+      "bytes": 171175,
+      "id": 30,
+      "dimensions": [
+        1912,
+        855
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Duplicate store overview. Selected clearer matching workspace view instead."
+    },
+    {
+      "source": "Screenshot 2026-11-27 010213.png",
+      "bytes": 816055,
+      "id": 31,
+      "dimensions": [
+        1911,
+        852
+      ],
+      "category": "commerce",
+      "store": "Pembrook Apparel",
+      "derivative": "assets/selected-media/store-31.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains.",
+      "title": "Pembrook Apparel theme workspace",
+      "crop": [
+        305,
+        55,
+        1872,
+        766
+      ],
+      "derivative_bytes": 57108
+    },
+    {
+      "source": "withheld: local inventory asset 32",
+      "bytes": 165830,
+      "id": 32,
+      "dimensions": [
+        1917,
+        851
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Duplicate store overview. Selected clearer matching workspace view instead."
+    },
+    {
+      "source": "withheld: local inventory asset 33",
+      "bytes": 1315233,
+      "id": 33,
+      "dimensions": [
+        1913,
+        846
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Duplicate store overview. Selected clearer matching workspace view instead."
+    },
+    {
+      "source": "Screenshot 2026-11-27 010503.png",
+      "bytes": 2354890,
+      "id": 34,
+      "dimensions": [
+        1912,
+        858
+      ],
+      "category": "commerce",
+      "store": "PUR Golf",
+      "derivative": "assets/selected-media/store-34.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains.",
+      "title": "PUR Golf theme workspace",
+      "crop": [
+        305,
+        55,
+        1873,
+        772
+      ],
+      "derivative_bytes": 250320
+    },
+    {
+      "source": "withheld: local inventory asset 35",
+      "bytes": 212257,
+      "id": 35,
+      "dimensions": [
+        1912,
+        861
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Ruffify coming soon workspace has no matching existing store entry. Not added as a live store."
+    },
+    {
+      "source": "withheld: local inventory asset 36",
+      "bytes": 162923,
+      "id": 36,
+      "dimensions": [
+        1917,
+        842
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Ruffify coming soon workspace has no matching existing store entry. Not added as a live store."
+    },
+    {
+      "source": "withheld: local inventory asset 37",
+      "bytes": 692944,
+      "id": 37,
+      "dimensions": [
+        1917,
+        866
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Duplicate store overview. Selected clearer matching workspace view instead."
+    },
+    {
+      "source": "Screenshot 2026-11-27 011017.png",
+      "bytes": 1310048,
+      "id": 38,
+      "dimensions": [
+        1917,
+        852
+      ],
+      "category": "commerce",
+      "store": "Lovevian",
+      "derivative": "assets/selected-media/store-38.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains.",
+      "title": "Lovevian theme workspace",
+      "crop": [
+        306,
+        55,
+        1878,
+        766
+      ],
+      "derivative_bytes": 67942
+    },
+    {
+      "source": "withheld: local inventory asset 39",
+      "bytes": 881543,
+      "id": 39,
+      "dimensions": [
+        1917,
+        852
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Duplicate store overview. Selected clearer matching workspace view instead."
+    },
+    {
+      "source": "Screenshot 2026-11-27 011158.png",
+      "bytes": 1553948,
+      "id": 40,
+      "dimensions": [
+        1917,
+        860
+      ],
+      "category": "commerce",
+      "store": "The Lighting Gallery",
+      "derivative": "assets/selected-media/store-40.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains.",
+      "title": "The Lighting Gallery theme workspace",
+      "crop": [
+        306,
+        55,
+        1878,
+        774
+      ],
+      "derivative_bytes": 129508
+    },
+    {
+      "source": "withheld: local inventory asset 41",
+      "bytes": 1019003,
+      "id": 41,
+      "dimensions": [
+        1917,
+        861
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Duplicate store overview. Selected clearer matching workspace view instead."
+    },
+    {
+      "source": "Screenshot 2026-11-27 011406.png",
+      "bytes": 1647882,
+      "id": 42,
+      "dimensions": [
+        1910,
+        832
+      ],
+      "category": "commerce",
+      "store": "Naturezway",
+      "derivative": "assets/selected-media/store-42.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains. Opaque redaction removes theme metadata or purchase notification.",
+      "title": "Naturezway theme workspace",
+      "crop": [
+        305,
+        54,
+        1871,
+        748
+      ],
+      "derivative_bytes": 135894,
+      "redaction": [
+        0,
+        492,
+        501,
+        694
+      ]
+    },
+    {
+      "source": "withheld: local inventory asset 43",
+      "bytes": 525942,
+      "id": 43,
+      "dimensions": [
+        1902,
+        841
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Duplicate store overview. Selected clearer matching workspace view instead."
+    },
+    {
+      "source": "Screenshot 2026-11-27 011534.png",
+      "bytes": 1075693,
+      "id": 44,
+      "dimensions": [
+        1917,
+        856
+      ],
+      "category": "commerce",
+      "store": "Skin by Brownlee & Co.",
+      "derivative": "assets/selected-media/store-44.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains.",
+      "title": "Skin by Brownlee & Co. theme workspace",
+      "crop": [
+        306,
+        55,
+        1878,
+        770
+      ],
+      "derivative_bytes": 104750
+    },
+    {
+      "source": "withheld: local inventory asset 45",
+      "bytes": 739366,
+      "id": 45,
+      "dimensions": [
+        1917,
+        846
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Duplicate store overview. Selected clearer matching workspace view instead."
+    },
+    {
+      "source": "Screenshot 2026-11-27 011704.png",
+      "bytes": 329615,
+      "id": 46,
+      "dimensions": [
+        1917,
+        851
+      ],
+      "category": "commerce",
+      "store": "Ashdene",
+      "derivative": "assets/selected-media/store-46.webp",
+      "status": "included",
+      "reason": "Visible store branding matches existing store. Cropped away account navigation and outer controls; only theme workspace remains.",
+      "title": "Ashdene theme workspace",
+      "crop": [
+        306,
+        55,
+        1878,
+        765
+      ],
+      "derivative_bytes": 44748
+    },
+    {
+      "source": "withheld: local inventory asset 47",
+      "bytes": 204929,
+      "id": 47,
+      "dimensions": [
+        1876,
+        833
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 48",
+      "bytes": 63711,
+      "id": 48,
+      "dimensions": [
+        972,
+        372
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 49",
+      "bytes": 186200,
+      "id": 49,
+      "dimensions": [
+        1845,
+        822
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 50",
+      "bytes": 141102,
+      "id": 50,
+      "dimensions": [
+        1882,
+        863
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 51",
+      "bytes": 101526,
+      "id": 51,
+      "dimensions": [
+        1911,
+        782
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    },
+    {
+      "source": "withheld: local inventory asset 52",
+      "bytes": 124473,
+      "id": 52,
+      "dimensions": [
+        1862,
+        842
+      ],
+      "category": null,
+      "store": null,
+      "derivative": null,
+      "status": "excluded",
+      "reason": "Private operational data, production proof or unrelated reference. Requires clarification before publication."
+    }
+  ],
+  "private_inventory_note": "Excluded source filenames are retained in the local review inventory, not published."
+}
