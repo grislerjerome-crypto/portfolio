@@ -174,5 +174,61 @@ const PORTFOLIO_MEDIA = [
     "store": "Ashdene",
     "title": "Ashdene theme workspace",
     "derivative": "assets/selected-media/store-46.webp"
+  },
+  {
+    "id": 100,
+    "category": "meta-ads",
+    "store": null,
+    "title": "Smart pool care",
+    "derivative": "assets/selected-media/archive-ad-0-v1.webp",
+    "type": "image"
+  },
+  {
+    "id": 103,
+    "category": "meta-ads",
+    "store": null,
+    "title": "Playful tableware",
+    "derivative": "assets/selected-media/archive-ad-3-v1.webp",
+    "type": "image"
+  },
+  {
+    "id": 104,
+    "category": "meta-ads",
+    "store": null,
+    "title": "Everyday shopping",
+    "derivative": "assets/selected-media/archive-ad-4-v1.webp",
+    "type": "image"
+  },
+  {
+    "id": 105,
+    "category": "meta-ads",
+    "store": null,
+    "title": "Kitchen storage",
+    "derivative": "assets/selected-media/archive-ad-5-v1.webp",
+    "type": "image"
+  },
+  {
+    "id": 119,
+    "category": "meta-ads",
+    "store": null,
+    "title": "Learning through play",
+    "derivative": "assets/selected-media/archive-ad-19-v1.webp",
+    "type": "image"
+  },
+  {
+    "id": 139,
+    "category": "meta-ads",
+    "store": null,
+    "title": "Digital essentials",
+    "derivative": "assets/selected-media/archive-ad-39-v1.webp",
+    "type": "image"
+  },
+  {
+    "id": 147,
+    "category": "meta-ads",
+    "store": null,
+    "title": "Dog training",
+    "derivative": "assets/selected-media/archive-ad-47-v1.webp",
+    "type": "image"
   }
 ];

@@ -2,6 +2,7 @@
 (() => {
   const images=PORTFOLIO_MEDIA.filter(x=>x.category==='creatives'&&x.type==='image');
   const videos=PORTFOLIO_MEDIA.filter(x=>x.type==='video');
+  const ads=PORTFOLIO_MEDIA.filter(x=>x.category==='meta-ads');
   const workspaces=PORTFOLIO_MEDIA.filter(x=>x.category==='commerce');
   const library=document.querySelector('#library');
   const section=document.querySelector('[data-category="creatives"]');
@@ -11,9 +12,9 @@
   section.innerHTML='<h2 id="sample-creatives" class="sr-only">Creatives</h2><div class="browse-grid">'+creativeTiles+'</div>';
   const adSection=document.querySelector('[data-category="meta-ads"]');
   adSection.className='category-section media-section';
-  adSection.innerHTML='<h2 id="sample-meta-ads" class="sr-only">Meta Ads</h2><div class="browse-grid">'+tile('meta-ads','Ad concept',['assets/ad-concept.svg'])+'</div>';
+  adSection.innerHTML='<h2 id="sample-meta-ads" class="sr-only">Meta Ads</h2><div class="browse-grid">'+tile('meta-ads','Ad creatives',ads.slice(0,3).map(x=>x.derivative))+tile('ad-concept','Ad concept',['assets/ad-concept.svg'])+'</div>';
   const overview=document.createElement('div');overview.id='sample-overview';overview.className='browse-grid';overview.setAttribute('aria-label','Browse sample collections');
-  overview.innerHTML=creativeTiles+tile('commerce','Ecommerce workflows',['assets/storefront.svg'])+tile('meta-ads','Ad concept',['assets/ad-concept.svg'])+tile('websites','Website builds',['../starter-ecom-homepage.png','../airbnb-funnel-homepage.png'])+tile('automation','Automations',['../assets/tool-logos/make-com.svg'])+tile('logistics','Logistics',['../assets/tool-logos/shopify.svg'])+tile('workspaces','Theme workspaces',workspaces.slice(0,2).map(x=>x.derivative));
+  overview.innerHTML=creativeTiles+tile('commerce','Ecommerce workflows',['assets/storefront.svg'])+tile('meta-ads','Ad creatives',ads.slice(0,3).map(x=>x.derivative))+tile('websites','Website builds',['../starter-ecom-homepage.png','../airbnb-funnel-homepage.png'])+tile('automation','Automations',['../assets/tool-logos/make-com.svg'])+tile('logistics','Logistics',['../assets/tool-logos/shopify.svg'])+tile('workspaces','Theme workspaces',workspaces.slice(0,2).map(x=>x.derivative));
   document.querySelector('#filter-status').after(overview);
   let collection=[],active=0;
   function stopVideo(){dialog.querySelectorAll('video').forEach(v=>v.pause());}
@@ -22,7 +23,7 @@
     document.querySelector('#gallery-title').textContent=x.title;
     document.querySelector('#gallery-count').textContent=(active+1)+' / '+collection.length;
     const stage=document.querySelector('#gallery-stage');
-    stage.innerHTML=x.type==='video'?'<video class="media-full" controls playsinline preload="metadata" poster="'+esc(x.poster)+'" aria-label="'+esc(x.title)+'"><source src="'+esc(x.derivative)+'" type="video/mp4"></video>':'<img class="media-full" src="'+esc(x.derivative)+'" alt="'+esc(x.title)+'">';
+    stage.innerHTML=x.type==='video'?'<video class="media-full" controls playsinline preload="none" poster="'+esc(x.poster)+'" aria-label="'+esc(x.title)+'"><source src="'+esc(x.derivative)+'" type="video/mp4"></video>':'<img class="media-full" src="'+esc(x.derivative)+'" alt="'+esc(x.title)+'">';
     // Intrinsic pixels are the ceiling, never pretend enlargement adds detail.
     const img=stage.querySelector('img');if(img){const fit=()=>{img.style.width='min(100%, '+img.naturalWidth+'px)';};img.addEventListener('load',fit,{once:true});if(img.complete)fit();}
     document.querySelectorAll('[data-gallery-index]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
@@ -53,7 +54,8 @@
     if(key==='graphics')return openGallery(images,'Social graphics');
     if(key==='videos')return openGallery(videos,'Product videos');
     if(key==='workspaces')return openGallery(workspaces,'Theme workspaces');
-    if(key==='meta-ads')return openRole(0);
+    if(key==='ad-concept')return openRole(0);
+    if(key==='meta-ads')return openGallery(ads,'Ad creatives');
     document.querySelector('[data-filter="'+key+'"]').click();
     const target=document.querySelector('[data-category="'+key+'"]');target.setAttribute('tabindex','-1');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});
   });
