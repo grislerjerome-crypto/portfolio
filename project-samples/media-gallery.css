@@ -1,1 +1,26 @@
-.media-section{grid-column:1/-1;min-width:0;padding:30px 0}.media-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:850px;margin:28px auto 44px}.media-card{min-width:0;background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;overflow:hidden}.media-card video{display:block;width:100%;height:480px;object-fit:contain;background:#080a0d}.media-card>div{padding:20px}.media-card h3{font-size:21px}.media-card p{margin:0}.media-image-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}.media-thumb{display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 14px;min-width:0;text-align:center;background:var(--panel)}.media-thumb img{width:160px;height:160px;object-fit:contain}.media-thumb small{color:var(--muted)}.media-full{width:auto;max-width:100%;max-height:65vh;margin:30px auto;image-rendering:auto}.media-lightbox-controls{display:flex;align-items:center;justify-content:space-between;gap:10px}.store-workspace-button{font-size:12px;margin-top:12px;padding:7px 12px}.media-subtitle{font-size:23px}@media(max-width:600px){.media-video-grid{grid-template-columns:1fr;max-width:340px}.media-card video{height:440px}.media-image-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.media-thumb{padding:12px 8px;font-size:13px}.media-thumb img{width:100%;height:auto;aspect-ratio:1}.media-lightbox-controls{font-size:12px}.media-lightbox-controls button{padding:10px}.media-section{padding-top:16px}}
+.media-section{grid-column:1/-1;min-width:0;padding:30px 0}
+.media-video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px auto 44px}
+.media-card{min-width:0;background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;overflow:hidden}
+.media-card video{display:block;width:100%;height:480px;object-fit:contain;background:#080a0d}
+.media-card>div{padding:20px}.media-card h3{font-size:21px;margin:0}
+.media-image-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.media-thumb{display:flex;flex-direction:column;align-items:stretch;gap:18px;padding:16px;min-width:0;text-align:left;background:var(--panel);border-radius:16px}
+.media-thumb img{display:block;width:100%;height:clamp(260px,28vw,420px);object-fit:contain;background:#080a0d;border-radius:8px}
+.media-thumb span{font-size:18px;line-height:1.4}
+/* A wide stage with explicit dimensions scales small sources too, without cropping. */
+#detail-dialog:has(.media-detail){width:min(1200px,calc(100% - 36px))}
+#dialog-content:has(.media-detail){padding:20px 28px}
+#dialog-content .media-detail h2{font-size:clamp(20px,2.4vw,30px);line-height:1.25;margin:0 0 18px}
+.media-full{display:block;width:100%;height:min(62dvh,720px);object-fit:contain;background:#080a0d;border-radius:8px;margin:0;image-rendering:auto}
+.media-lightbox-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px}
+.store-workspace-button{font-size:12px;margin-top:12px;padding:7px 12px}.media-subtitle{font-size:23px}
+@media(max-width:600px){
+  .media-video-grid,.media-image-grid{grid-template-columns:1fr;gap:18px}
+  .media-card video{height:440px}
+  .media-thumb{padding:12px;gap:14px}.media-thumb img{height:clamp(240px,78vw,420px)}
+  #detail-dialog:has(.media-detail){width:calc(100% - 22px)}
+  #dialog-content:has(.media-detail){padding:16px}
+  .media-full{height:min(56dvh,520px)}
+  .media-lightbox-controls{font-size:12px}.media-lightbox-controls button{padding:10px}
+  .media-section{padding-top:16px}
+}
