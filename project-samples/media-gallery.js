@@ -7,7 +7,7 @@
   const library=document.querySelector('#library');
   const section=document.querySelector('[data-category="creatives"]');
   const tile=(key,title,previews)=>'<button class="browse-tile" type="button" data-browse="'+key+'"><span class="browse-preview" aria-hidden="true">'+previews.map(src=>'<img src="'+esc(src)+'" alt="" loading="lazy">').join('')+'</span><span class="browse-label">'+esc(title)+'<span aria-hidden="true">↗</span></span></button>';
-  const creativeTiles=tile('graphics','Social graphics',images.slice(0,3).map(x=>x.derivative))+tile('videos','Product videos',videos.map(x=>x.poster));
+  const creativeTiles=tile('graphics','Social graphics',images.slice(0,3).map(x=>x.derivative))+tile('videos','Product videos',videos.slice(0,3).map(x=>x.poster));
   section.className='category-section media-section';
   section.innerHTML='<h2 id="sample-creatives" class="sr-only">Creatives</h2><div class="browse-grid">'+creativeTiles+'</div>';
   const adSection=document.querySelector('[data-category="meta-ads"]');

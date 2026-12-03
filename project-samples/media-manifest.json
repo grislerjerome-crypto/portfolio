@@ -1,5 +1,5 @@
 {
-  "published_count": 30,
+  "published_count": 40,
   "assets": [
     {
       "id": 3,
@@ -232,6 +232,89 @@
       "title": "Dog training",
       "derivative": "assets/selected-media/archive-ad-47-v1.webp",
       "type": "image"
+    },
+    {
+      "id": 108,
+      "category": "meta-ads",
+      "store": null,
+      "title": "Pool testing product spotlight",
+      "derivative": "assets/selected-media/archive-ad-8-v2.webp",
+      "type": "image"
+    },
+    {
+      "id": 115,
+      "category": "meta-ads",
+      "store": null,
+      "title": "Restoration services",
+      "derivative": "assets/selected-media/archive-ad-15-v2.webp",
+      "type": "image"
+    },
+    {
+      "id": 129,
+      "category": "meta-ads",
+      "store": null,
+      "title": "Shopping campaign creative",
+      "derivative": "assets/selected-media/archive-ad-29-v2.webp",
+      "type": "image"
+    },
+    {
+      "id": 130,
+      "category": "meta-ads",
+      "store": null,
+      "title": "Home restoration campaign",
+      "derivative": "assets/selected-media/archive-ad-30-v2.webp",
+      "type": "image"
+    },
+    {
+      "id": 135,
+      "category": "meta-ads",
+      "store": null,
+      "title": "Kitchen storage guide",
+      "derivative": "assets/selected-media/archive-ad-35-v2.webp",
+      "type": "image"
+    },
+    {
+      "id": 138,
+      "category": "meta-ads",
+      "store": null,
+      "title": "Holiday skincare creative",
+      "derivative": "assets/selected-media/archive-ad-38-v2.webp",
+      "type": "image"
+    },
+    {
+      "id": 150,
+      "category": "meta-ads",
+      "store": null,
+      "title": "Dog training outdoors",
+      "derivative": "assets/selected-media/archive-ad-50-v2.webp",
+      "type": "image"
+    },
+    {
+      "id": 181,
+      "category": "creatives",
+      "store": null,
+      "title": "Christmas miniature showcase",
+      "derivative": "assets/selected-media/archive-video-81-v2.mp4",
+      "type": "video",
+      "poster": "assets/selected-media/archive-video-81-poster-v2.webp"
+    },
+    {
+      "id": 179,
+      "category": "creatives",
+      "store": null,
+      "title": "Hydrating serum demonstration",
+      "derivative": "assets/selected-media/archive-video-79-v2.mp4",
+      "type": "video",
+      "poster": "assets/selected-media/archive-video-79-poster-v2.webp"
+    },
+    {
+      "id": 176,
+      "category": "creatives",
+      "store": null,
+      "title": "Facial cooling tool demonstration",
+      "derivative": "assets/selected-media/archive-video-76-v2.mp4",
+      "type": "video",
+      "poster": "assets/selected-media/archive-video-76-poster-v2.webp"
     }
   ]
 }
