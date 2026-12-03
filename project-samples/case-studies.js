@@ -110,7 +110,7 @@ function openSampleProjectImage(e, el){
       return '<div class="proj-card' + (i === 0 ? ' active' : ' hide') + '" data-proj="'+i+'">'
         +'<div class="proj-img" role="button" tabindex="0" aria-label="Expand workflow diagram"><img src="'+p.img+'" alt="'+p.title+' workflow"></div>'
         + '<div class="proj-content" tabindex="0" aria-label="Case study details">'
-        +'<h3>'+p.title+'<a class="proj-ext" href="#" aria-label="External link">↗</a></h3>'
+        +'<h3>'+p.title+'</h3>'
         +'<p class="proj-desc">'+p.desc+'</p>'
         +'<div class="proj-problem"><b>Problem:</b> <span class="proj-body">'+p.problem+'</span></div>'
         +'<div class="proj-solution"><b>Solution:</b> <span class="proj-body">'+p.solution+'</span></div>'
@@ -172,6 +172,9 @@ function openSampleProjectImage(e, el){
     var dots = $("#sample-proj-dots"); if (!dots) return;
     var visibleCount = projCards.filter(function(c){ return c.dataset.visible === 'true'; }).length;
     dots.innerHTML = '';
+    let picker=$("#automation-select");
+    if(!picker){const wrap=document.createElement('div');wrap.className='workflow-picker';wrap.innerHTML='<label for="automation-select">Choose a project</label><select id="automation-select"></select>';$("#sample-proj-filters").after(wrap);picker=wrap.querySelector('select');picker.onchange=()=>{projIdx=Number(picker.value);cycleProject();};}
+    picker.innerHTML=projCards.filter(c=>c.dataset.visible==='true').map((c,i)=>'<option value="'+i+'">'+esc(PROJECTS[Number(c.dataset.proj)].title)+'</option>').join('');
     for (var i = 0; i < visibleCount; i++) {
       dots.innerHTML += '<i class="' + (i === projIdx ? 'on' : '') + '" role="button" tabindex="0" aria-label="Show project ' + (i+1) + '" data-i="' + i + '"></i>';
     }
@@ -184,6 +187,7 @@ function openSampleProjectImage(e, el){
     });
   }
   function updateDots() {
+    if($("#automation-select"))$("#automation-select").value=String(projIdx);
     $$('#sample-proj-dots i').forEach(function (d, i) { d.classList.toggle('on', i === projIdx);d.setAttribute('aria-pressed',String(i===projIdx)); });
   }
 

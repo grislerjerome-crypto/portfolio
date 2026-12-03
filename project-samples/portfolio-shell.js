@@ -12,7 +12,7 @@ function setupPalette(){
   const wrap=$("#palette"),input=$("#palette-input"),list=$("#palette-list");
   const items=[...document.querySelectorAll('.nav ul a')].map(a=>({ic:'↳',label:a.textContent,go:a.getAttribute('href')}));
   items.unshift({ic:'↳',label:'Project Samples',act:()=>document.querySelector('#library').scrollIntoView()});
-  items.push({ic:'◎',label:'About me, Jerome Grisler',go:'../#about'},{ic:'✉',label:"Let's Connect!",go:'../#contact'},{ic:'↗',label:'Open CRM live demo',go:'../crm/'},{ic:'✦',label:'AI Space Mode',act:()=>setTheme('space')},{ic:'☀',label:'Light mode',act:()=>setTheme('light')},{ic:'☾',label:'Dark mode',act:()=>setTheme('dark')},{ic:'⎘',label:'Copy email',act:()=>navigator.clipboard?.writeText('grislerjerome@gmail.com')});
+  items.push({ic:'◎',label:'About me, Jerome Grisler',go:'../#about'},{ic:'✉',label:"Let's Connect!",go:'../#contact'},{ic:'',label:'Open CRM live demo',go:'../crm/'},{ic:'✦',label:'AI Space Mode',act:()=>setTheme('space')},{ic:'☀',label:'Light mode',act:()=>setTheme('light')},{ic:'☾',label:'Dark mode',act:()=>setTheme('dark')},{ic:'⎘',label:'Copy email',act:()=>navigator.clipboard?.writeText('grislerjerome@gmail.com')});
   let active=0,filtered=items,previousFocus=null;
   wrap.setAttribute('role','dialog');wrap.setAttribute('aria-modal','true');wrap.setAttribute('aria-label','Command menu');
   input.setAttribute('role','combobox');input.setAttribute('aria-label','Search commands');input.setAttribute('aria-controls','palette-list');input.setAttribute('aria-autocomplete','list');input.setAttribute('aria-expanded','false');
