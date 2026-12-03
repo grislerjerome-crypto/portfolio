@@ -3,22 +3,35 @@
   const library=document.querySelector('#library');
   const groups={graphics:PORTFOLIO_MEDIA.filter(x=>x.category==='creatives'&&x.type==='image'),videos:PORTFOLIO_MEDIA.filter(x=>x.type==='video'),ads:PORTFOLIO_MEDIA.filter(x=>x.category==='meta-ads'),workspaces:PORTFOLIO_MEDIA.filter(x=>x.category==='commerce')};
   const categories=[
+    {key:'stores',title:'Supported E-commerce Stores',count:LIVE_STORES.length},
     {key:'websites',title:'Website builds',count:WEBSITES.length},
-    {key:'stores',title:'Supported stores',count:LIVE_STORES.length},
     {key:'workspaces',title:'Theme workspaces',items:groups.workspaces},
     {key:'graphics',title:'Social graphics',items:groups.graphics},
     {key:'videos',title:'Product videos',items:groups.videos},
-    {key:'ads',title:'Ad creatives',items:groups.ads},
+    {key:'ads',title:'Meta ads',items:groups.ads,role:0},
     {key:'automation',title:'Automations',count:PROJECTS.length},
-    {key:'commerce',title:'Ecommerce workflows',count:ROLES.length+1},
+    {key:'google-ads',title:'Google ads',count:0,empty:'No supplied Google ads work yet.'},
+    {key:'klaviyo',title:'Klaviyo',count:1,role:7},
+    {key:'reporting',title:'Reporting',count:1,role:8},
+    {key:'listings',title:'Product listings',count:1,role:3},
+    {key:'inventory',title:'Inventory',count:1,role:4},
+    {key:'fulfillment',title:'Order fulfillment',count:1,role:5},
+    {key:'support',title:'Customer support',count:1,role:2},
+    {key:'returns',title:'Returns/refunds',count:1,role:6},
+    {key:'management',title:'Store management',count:1,role:1},
+    {key:'design',title:'Shopify design',count:1},
     {key:'logistics',title:'Logistics',count:LANES.length}
   ];
   const nav=library.querySelector('.filters');
   nav.className='explorer-nav';nav.setAttribute('aria-label','Project categories');
-  nav.innerHTML='<span class="explorer-label">EXPLORE WORK</span>'+categories.map(c=>'<button type="button" data-explore="'+c.key+'" aria-pressed="false" aria-controls="explorer-content"><span>'+esc(c.title)+'</span><span class="category-count">'+(c.items?c.items.length:c.count)+'</span></button>').join('');
+  nav.innerHTML='<span class="explorer-label">EXPLORE WORK</span>'+categories.filter(c=>c.key!=='stores').map(c=>'<button type="button" data-explore="'+c.key+'" aria-pressed="false" aria-controls="explorer-content"><span>'+esc(c.title)+'</span><span class="category-count">'+(c.items?c.items.length+(c.role!==undefined?1:0):c.count)+'</span></button>').join('');
   const selectWrap=document.createElement('div');selectWrap.className='explorer-select';
-  selectWrap.innerHTML='<label for="category-select">Explore work</label><select id="category-select">'+categories.map(c=>'<option value="'+c.key+'">'+esc(c.title)+' ('+(c.items?c.items.length:c.count)+')</option>').join('')+'</select>';
+  selectWrap.innerHTML='<label for="category-select">Explore work</label><select id="category-select">'+categories.map(c=>'<option value="'+c.key+'">'+esc(c.title)+' ('+(c.items?c.items.length+(c.role!==undefined?1:0):c.count)+')</option>').join('')+'</select>';
   nav.before(selectWrap);
+  const channel=document.createElement('div');channel.className='store-channel';
+  channel.innerHTML='<button type="button" data-explore="stores" aria-pressed="false" aria-controls="explorer-content">Supported E-commerce Stores <span class="category-count">'+LIVE_STORES.length+'</span></button>';
+  library.prepend(channel);
+  channel.querySelector('button').onclick=()=>selectCategory('stores');
   const panel=document.createElement('div');panel.id='explorer-content';
   const header=document.createElement('div');header.className='explorer-heading';header.innerHTML='<h2 id="explorer-title"></h2><span id="explorer-count"></span>';
   panel.append(header);
@@ -26,7 +39,7 @@
   original.forEach(s=>panel.append(s));
   library.querySelector('.sample-placeholder-grid').remove();
   const media=document.createElement('section');media.className='explorer-media';panel.append(media);library.append(panel);
-  let collection=[],active=0,current='websites',page=0;
+  let collection=[],active=0,current='stores',page=0;
   const pageSize=6;
   function stopVideo(){dialog.querySelectorAll('video').forEach(v=>v.pause());}
   function renderMedia(){
@@ -58,16 +71,20 @@
   }
   function selectCategory(key){
     current=key;page=0;const c=categories.find(c=>c.key===key);
-    nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.explore===key)));
+    library.querySelectorAll('[data-explore]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.explore===key)));
     document.querySelector('#category-select').value=key;
-    original.forEach(s=>s.hidden=s.dataset.category!==(key==='stores'?'commerce':key));
+    original.forEach(s=>s.hidden=s.dataset.category!==((key==='stores'||key==='design'||c.role!==undefined)?'commerce':key));
     const commerce=panel.querySelector('[data-category="commerce"]');
     commerce.querySelector('.live-store-showcase').hidden=key!=='stores';
-    commerce.querySelector('.feature').hidden=key!=='commerce';document.querySelector('#role-grid').hidden=key!=='commerce';
-    workflowPicker.hidden=key!=='commerce';
+    commerce.querySelector('.feature').hidden=key!=='design';document.querySelector('#role-grid').hidden=c.role===undefined;
+    document.querySelectorAll('.role-card').forEach((card,i)=>card.hidden=i!==c.role);
+
+    workflowNote.hidden=c.role===undefined;
+    workflowNote.textContent=key==='klaviyo'?'Illustrative email lifecycle demo. Not a deployed Klaviyo campaign.':'Illustrative workflow demo. Not client results.';
+    emptyState.hidden=!c.empty;emptyState.textContent=c.empty||'';
     media.hidden=!c.items;if(c.items)renderPage();
     document.querySelector('#explorer-title').textContent=c.title;
-    document.querySelector('#explorer-count').textContent=(c.items?c.items.length:c.count)+' '+(key==='stores'?'stores':'samples');
+    document.querySelector('#explorer-count').textContent=(c.items?c.items.length+(c.role!==undefined?1:0):c.count)+' '+(key==='stores'?'stores':'samples');
     document.querySelector('#filter-status').textContent='Showing '+c.title;
     library.dataset.view=key;
   }
@@ -83,12 +100,8 @@
   document.querySelector('#website-grid').innerHTML=WEBSITES.map((w,i)=>'<button class="sample-card website-sample" type="button" data-website="'+i+'"><span class="sample-preview"><img src="../'+esc(w.img)+'" alt="" loading="lazy"></span><span class="sample-title">'+esc(w.title)+'</span><span class="sample-kind">'+esc(w.tag)+'</span></button>').join('');
   document.querySelectorAll('[data-website]').forEach(b=>b.onclick=()=>{const w=WEBSITES[Number(b.dataset.website)];openDetail('<h2 id="dialog-title">'+esc(w.title)+'</h2><img class="expanded-image" src="../'+esc(w.img)+'" alt="'+esc(w.title)+' website preview"><p>'+esc(w.desc)+'</p><div class="website-detail-links">'+w.links.map(l=>'<a class="text-link" href="'+esc(l[1])+'" target="_blank" rel="noopener">Open '+esc(l[0].replace(/^Open |^Explore the build$/g,'' )||'website')+'</a>').join('')+'</div>');});
   const commerce=panel.querySelector('[data-category="commerce"]');
-  const workflowPicker=document.createElement('div');workflowPicker.className='workflow-picker';
-  workflowPicker.innerHTML='<label for="workflow-select">Choose a workflow</label><select id="workflow-select"><option value="design">Shopify Web Design</option>'+ROLES.map((r,i)=>'<option value="'+i+'">'+esc(r.title)+'</option>').join('')+'</select>';
-  commerce.prepend(workflowPicker);
-  function chooseWorkflow(){const value=document.querySelector('#workflow-select').value;commerce.querySelector('.feature').hidden=value!=='design';document.querySelector('#role-grid').hidden=value==='design';document.querySelectorAll('.role-card').forEach((card,i)=>card.hidden=String(i)!==value);}
-  document.querySelector('#workflow-select').onchange=chooseWorkflow;
-  nav.querySelector('[data-explore="commerce"]').addEventListener('click',chooseWorkflow);
-  document.querySelector('#category-select').addEventListener('change',()=>{if(current==='commerce')chooseWorkflow();});
-  selectCategory('websites');
+
+  const workflowNote=document.createElement('p');workflowNote.className='workflow-note';commerce.prepend(workflowNote);
+  const emptyState=document.createElement('p');emptyState.className='empty-state';panel.append(emptyState);
+  selectCategory('stores');
 })();

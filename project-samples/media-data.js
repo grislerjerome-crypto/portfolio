@@ -313,5 +313,7 @@ const PORTFOLIO_MEDIA = [
     "derivative": "assets/selected-media/archive-video-76-v2.mp4",
     "type": "video",
     "poster": "assets/selected-media/archive-video-76-poster-v2.webp"
-  }
+  },
+{"id": "odda-draft-0", "category": "meta-ads", "store": null, "title": "ODDA Ads Manager draft", "derivative": "assets/selected-media/odda-manager-draft-v1.webp", "type": "image"},
+{"id": "odda-draft-1", "category": "meta-ads", "store": null, "title": "ODDA feed and stories draft", "derivative": "assets/selected-media/odda-placements-draft-v1.webp", "type": "image"}
 ];
