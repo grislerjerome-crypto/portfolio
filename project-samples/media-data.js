@@ -1,4 +1,5 @@
 const PORTFOLIO_MEDIA = [
+  {"id":"coalition-la-workspace","category":"commerce","store":"Coalition LA","title":"Coalition LA","derivative":"assets/selected-media/coalition-la-workspace-v1.webp","type":"image"},
   {
     "id": 3,
     "category": "creatives",

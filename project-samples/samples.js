@@ -51,7 +51,9 @@ const LIVE_STORES=[
 {name:'Mercedesz Lajos',domain:'mercedesz-lajos.myshopify.com',url:'https://mercedesz-lajos.myshopify.com/',image:'mercedesz-lajos.png'},
 {name:'Stepwell',domain:'stepwellsocks.com',url:'https://www.stepwellsocks.com/',image:'stepwell-socks.png'},
 {name:'Beautify Skincare',domain:'beautifyskincare.com.au',url:'https://www.beautifyskincare.com.au/',image:'beautify-skincare.png'},
-{name:'Redeemed Pickleball',domain:'redeemedpickleball.com',url:'https://redeemedpickleball.com/',image:'redeemed-pickleball.png'}
+{name:'Redeemed Pickleball',domain:'redeemedpickleball.com',url:'https://redeemedpickleball.com/',image:'redeemed-pickleball.png'},
+{name:'Coalition LA',domain:'coalitionla.com',url:'https://coalitionla.com/',image:'coalition-la-v1.webp'},
+{name:'HAOMA',domain:'haomaearth.com',url:'https://haomaearth.com/',image:'haoma-v1.webp'}
 ];
 // Replace each empty image path and alt with your own sample when ready.
 const SAMPLE_PLACEHOLDERS=[
