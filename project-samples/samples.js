@@ -37,22 +37,22 @@ const LIVE_STORES=[
 {name:'Patches.co',domain:'patches.co',url:'https://www.patches.co/us/',image:'patches-co.png'},
 {name:'Waldom EMEA',domain:'waldomemea.com',url:'https://www.waldomemea.com/en/',image:'waldom-emea.png'},
 {name:'Beacon Lighting',domain:'beaconlighting.com.au',url:'https://www.beaconlighting.com.au/',image:'beacon-lighting.png'},
-{name:'Skin by Brownlee & Co.',domain:'skinbybrownleeandco.com',url:'https://www.skinbybrownleeandco.com/',image:'skin-brownlee.png'},
-{name:'Premium Trends Shop',domain:'premiumtrendsshop.store',url:'https://premiumtrendsshop.store/',image:'premium-trends-shop.png'},
-{name:'PUR Golf',domain:'pur.golf',url:'https://pur.golf/',image:'pur-golf.png'},
-{name:'Pembrook Apparel',domain:'pembrookapparel.com',url:'https://www.pembrookapparel.com/',image:'pembrook-apparel.png'},
-{name:'Ashdene',domain:'ashdene.com.au',url:'https://ashdene.com.au/',image:'ashdene.png'},
-{name:'Liberty O2',domain:'liberty-o2.com',url:'https://liberty-o2.com/',image:'liberty-o2.png'},
-{name:'Lovevian',domain:'lovevian.com',url:'https://www.lovevian.com/',image:'lovevian.png'},
-{name:'Naturezway',domain:'naturezway.com',url:'https://naturezway.com/',image:'naturezway.png'},
-{name:'The Lighting Gallery',domain:'thelightinggallery.co.uk',url:'https://www.thelightinggallery.co.uk/',image:'lighting-gallery.png'},
+{name:'Skin by Brownlee & Co.',domain:'skinbybrownleeandco.com',url:'https://www.skinbybrownleeandco.com/',image:'../selected-media/skin-by-brownlee-co-online-store-v1.webp'},
+{name:'Premium Trends Shop',domain:'premiumtrendsshop.store',url:'https://premiumtrendsshop.store/',image:'../selected-media/premium-trends-shop-online-store-v1.webp'},
+{name:'PUR Golf',domain:'pur.golf',url:'https://pur.golf/',image:'../selected-media/pur-golf-online-store-v1.webp'},
+{name:'Pembrook Apparel',domain:'pembrookapparel.com',url:'https://www.pembrookapparel.com/',image:'../selected-media/pembrook-apparel-online-store-v1.webp'},
+{name:'Ashdene',domain:'ashdene.com.au',url:'https://ashdene.com.au/',image:'../selected-media/ashdene-online-store-v1.webp'},
+{name:'Liberty O2',domain:'liberty-o2.com',url:'https://liberty-o2.com/',image:'../selected-media/liberty-o2-online-store-v1.webp'},
+{name:'Lovevian',domain:'lovevian.com',url:'https://www.lovevian.com/',image:'../selected-media/lovevian-online-store-v1.webp'},
+{name:'Naturezway',domain:'naturezway.com',url:'https://naturezway.com/',image:'../selected-media/naturezway-online-store-v1.webp'},
+{name:'The Lighting Gallery',domain:'thelightinggallery.co.uk',url:'https://www.thelightinggallery.co.uk/',image:'../selected-media/the-lighting-gallery-online-store-v1.webp'},
 {name:'Bondi Meal Prep',domain:'bondimealprep.com.au',url:'https://bondimealprep.com.au/',image:'bondi-meal-prep.png'},
 {name:'SoleVana',domain:'getsolevana.com',url:'https://getsolevana.com/',image:'solevana.png'},
-{name:'Mercedesz Lajos',domain:'mercedesz-lajos.myshopify.com',url:'https://mercedesz-lajos.myshopify.com/',image:'mercedesz-lajos.png'},
+{name:'Mercedesz Lajos',domain:'mercedesz-lajos.myshopify.com',url:'https://mercedesz-lajos.myshopify.com/',image:'../selected-media/mercedesz-lajos-online-store-v1.webp'},
 {name:'Stepwell',domain:'stepwellsocks.com',url:'https://www.stepwellsocks.com/',image:'stepwell-socks.png'},
 {name:'Beautify Skincare',domain:'beautifyskincare.com.au',url:'https://www.beautifyskincare.com.au/',image:'beautify-skincare.png'},
 {name:'Redeemed Pickleball',domain:'redeemedpickleball.com',url:'https://redeemedpickleball.com/',image:'redeemed-pickleball.png'},
-{name:'Coalition LA',domain:'coalitionla.com',url:'https://coalitionla.com/',image:'coalition-la-v1.webp'},
+{name:'Coalition LA',domain:'coalitionla.com',url:'https://coalitionla.com/',image:'../selected-media/coalition-la-workspace-v1.webp'},
 {name:'HAOMA',domain:'haomaearth.com',url:'https://haomaearth.com/',image:'haoma-v1.webp'}
 ];
 // Replace each empty image path and alt with your own sample when ready.
@@ -117,7 +117,7 @@ function renderStore(){
   $('#store-image-link').setAttribute('aria-label','Visit '+s.name+' (opens in a new tab)');
   $('#store-browser-label').textContent=s.domain;
   $('#store-image').src='assets/live-stores/'+s.image;
-  $('#store-image').alt=s.name+' homepage screenshot';
+  $('#store-image').alt=s.name+(s.image.startsWith('../selected-media/')?' Online Store overview':' homepage screenshot');
   for(const [side,offset] of [['prev',-1],['next',1]]){
     const adjacent=LIVE_STORES[(storeIndex+offset+LIVE_STORES.length)%LIVE_STORES.length];
     $('#store-'+side+'-image').src='assets/live-stores/'+adjacent.image;

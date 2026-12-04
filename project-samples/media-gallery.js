@@ -5,7 +5,7 @@
   const categories=[
     {key:'stores',title:'Supported E-commerce Stores',count:LIVE_STORES.length},
     {key:'websites',title:'Website builds',count:WEBSITES.length},
-    {key:'workspaces',title:'Theme workspaces',items:groups.workspaces},
+    {key:'workspaces',title:'Online store workspaces',items:groups.workspaces},
     {key:'graphics',title:'Social graphics',items:groups.graphics},
     {key:'videos',title:'Product videos',items:groups.videos},
     {key:'ads',title:'Meta ads',items:groups.ads,role:0},
@@ -92,7 +92,7 @@
   const view=document.createElement('button');view.type='button';view.className='store-workspace-button';view.id='store-workspace';
   document.querySelector('.live-store-copy').append(view);
   let selected=null;
-  function syncStore(){selected=groups.workspaces.find(x=>x.store===document.querySelector('#store-title').textContent);view.hidden=!selected;view.textContent='View theme workspace';}
+  function syncStore(){selected=groups.workspaces.find(x=>x.store===document.querySelector('#store-title').textContent);view.hidden=!selected;view.textContent='View Online store workspace';}
   new MutationObserver(syncStore).observe(document.querySelector('#store-title'),{childList:true,characterData:true,subtree:true});syncStore();
   view.onclick=()=>{if(selected)openGallery(groups.workspaces,groups.workspaces.indexOf(selected));};
   // Existing website descriptions and destinations belong in a deliberate detail view.

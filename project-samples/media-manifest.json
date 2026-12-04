@@ -1,6 +1,14 @@
 {
-  "published_count": 40,
+  "published_count": 43,
   "assets": [
+    {
+      "id": "coalition-la-workspace",
+      "category": "commerce",
+      "store": "Coalition LA",
+      "title": "Coalition LA",
+      "derivative": "assets/selected-media/coalition-la-workspace-v1.webp",
+      "type": "image"
+    },
     {
       "id": 3,
       "category": "creatives",
@@ -111,71 +119,71 @@
       "id": 27,
       "category": "commerce",
       "store": "Liberty O2",
-      "title": "Liberty O2 theme workspace",
-      "derivative": "assets/selected-media/store-27.webp"
+      "title": "Liberty O2",
+      "derivative": "assets/selected-media/liberty-o2-online-store-v1.webp"
     },
     {
       "id": 28,
       "category": "commerce",
       "store": "Mercedesz Lajos",
-      "title": "Mercedesz Lajos theme workspace",
-      "derivative": "assets/selected-media/store-28.webp"
+      "title": "Mercedesz Lajos",
+      "derivative": "assets/selected-media/mercedesz-lajos-online-store-v1.webp"
     },
     {
       "id": 29,
       "category": "commerce",
       "store": "Premium Trends Shop",
-      "title": "Premium Trends Shop theme workspace",
-      "derivative": "assets/selected-media/store-29.webp"
+      "title": "Premium Trends Shop",
+      "derivative": "assets/selected-media/premium-trends-shop-online-store-v1.webp"
     },
     {
       "id": 31,
       "category": "commerce",
       "store": "Pembrook Apparel",
-      "title": "Pembrook Apparel theme workspace",
-      "derivative": "assets/selected-media/store-31.webp"
+      "title": "Pembrook Apparel",
+      "derivative": "assets/selected-media/pembrook-apparel-online-store-v1.webp"
     },
     {
       "id": 34,
       "category": "commerce",
       "store": "PUR Golf",
-      "title": "PUR Golf theme workspace",
-      "derivative": "assets/selected-media/store-34.webp"
+      "title": "PUR Golf",
+      "derivative": "assets/selected-media/pur-golf-online-store-v1.webp"
     },
     {
       "id": 38,
       "category": "commerce",
       "store": "Lovevian",
-      "title": "Lovevian theme workspace",
-      "derivative": "assets/selected-media/store-38.webp"
+      "title": "Lovevian",
+      "derivative": "assets/selected-media/lovevian-online-store-v1.webp"
     },
     {
       "id": 40,
       "category": "commerce",
       "store": "The Lighting Gallery",
-      "title": "The Lighting Gallery theme workspace",
-      "derivative": "assets/selected-media/store-40.webp"
+      "title": "The Lighting Gallery",
+      "derivative": "assets/selected-media/the-lighting-gallery-online-store-v1.webp"
     },
     {
       "id": 42,
       "category": "commerce",
       "store": "Naturezway",
-      "title": "Naturezway theme workspace",
-      "derivative": "assets/selected-media/store-42.webp"
+      "title": "Naturezway",
+      "derivative": "assets/selected-media/naturezway-online-store-v1.webp"
     },
     {
       "id": 44,
       "category": "commerce",
       "store": "Skin by Brownlee & Co.",
-      "title": "Skin by Brownlee & Co. theme workspace",
-      "derivative": "assets/selected-media/store-44.webp"
+      "title": "Skin by Brownlee & Co.",
+      "derivative": "assets/selected-media/skin-by-brownlee-co-online-store-v1.webp"
     },
     {
       "id": 46,
       "category": "commerce",
       "store": "Ashdene",
-      "title": "Ashdene theme workspace",
-      "derivative": "assets/selected-media/store-46.webp"
+      "title": "Ashdene",
+      "derivative": "assets/selected-media/ashdene-online-store-v1.webp"
     },
     {
       "id": 100,
@@ -315,6 +323,22 @@
       "derivative": "assets/selected-media/archive-video-76-v2.mp4",
       "type": "video",
       "poster": "assets/selected-media/archive-video-76-poster-v2.webp"
+    },
+    {
+      "id": "odda-draft-0",
+      "category": "meta-ads",
+      "store": null,
+      "title": "ODDA Ads Manager draft",
+      "derivative": "assets/selected-media/odda-manager-draft-v1.webp",
+      "type": "image"
+    },
+    {
+      "id": "odda-draft-1",
+      "category": "meta-ads",
+      "store": null,
+      "title": "ODDA feed and stories draft",
+      "derivative": "assets/selected-media/odda-placements-draft-v1.webp",
+      "type": "image"
     }
   ]
 }
