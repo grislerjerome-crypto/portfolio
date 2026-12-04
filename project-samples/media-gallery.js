@@ -45,7 +45,6 @@
   function renderMedia(){
     stopVideo();const x=collection[active];
     document.querySelector('#gallery-title').textContent=x.title;
-    document.querySelector('#gallery-count').textContent=(active+1)+' / '+collection.length;
     const stage=document.querySelector('#gallery-stage');
     stage.innerHTML=x.type==='video'?'<video class="media-full" controls playsinline preload="none" poster="'+esc(x.poster)+'" aria-label="'+esc(x.title)+'"><source src="'+esc(x.derivative)+'" type="video/mp4"></video>':'<img class="media-full" src="'+esc(x.derivative)+'" alt="'+esc(x.title)+'">';
     const img=stage.querySelector('img');if(img){const fit=()=>{img.style.width='min(100%, '+img.naturalWidth+'px)';};img.addEventListener('load',fit,{once:true});if(img.complete)fit();}
@@ -55,7 +54,7 @@
   function moveMedia(delta){active=(active+delta+collection.length)%collection.length;renderMedia();}
   function openGallery(items,index=0){
     collection=items;active=index;
-    openDetail('<div class="media-detail '+(items===groups.graphics?'media-graphics':'')+'"><h2 id="dialog-title" class="sr-only">Sample gallery</h2><h3 id="gallery-title" aria-live="polite"></h3><div id="gallery-stage"></div><div class="media-lightbox-controls"><button type="button" id="media-prev" aria-label="Previous sample">←</button><span id="gallery-count" aria-live="polite"></span><button type="button" id="media-next" aria-label="Next sample">→</button></div><div class="gallery-thumbnails" aria-label="Choose sample">'+items.map((x,i)=>'<button type="button" data-gallery-index="'+i+'" aria-label="'+esc(x.title)+'" aria-pressed="false"><img src="'+esc(x.poster||x.derivative)+'" alt="" loading="lazy"></button>').join('')+'</div></div>');
+    openDetail('<div class="media-detail '+(items===groups.graphics?'media-graphics':'')+'"><h2 id="dialog-title" class="sr-only">Sample gallery</h2><h3 id="gallery-title" aria-live="polite"></h3><div class="gallery-viewport"><div id="gallery-stage"></div><div class="media-lightbox-controls"><button type="button" id="media-prev" aria-label="Previous sample">←</button><button type="button" id="media-next" aria-label="Next sample">→</button></div></div><div class="gallery-thumbnails" aria-label="Choose sample">'+items.map((x,i)=>'<button type="button" data-gallery-index="'+i+'" aria-label="'+esc(x.title)+'" aria-pressed="false"><img src="'+esc(x.poster||x.derivative)+'" alt="" loading="lazy"></button>').join('')+'</div></div>');
     document.querySelector('#media-prev').onclick=()=>moveMedia(-1);
     document.querySelector('#media-next').onclick=()=>moveMedia(1);
     document.querySelectorAll('[data-gallery-index]').forEach(b=>b.onclick=()=>{active=Number(b.dataset.galleryIndex);renderMedia();});renderMedia();
