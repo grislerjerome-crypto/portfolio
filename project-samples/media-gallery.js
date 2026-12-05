@@ -1,14 +1,15 @@
 'use strict';
 (() => {
   const library=document.querySelector('#library');
+  document.querySelector('.role-card[data-role="Meta Ads"]')?.remove();
   const groups={graphics:PORTFOLIO_MEDIA.filter(x=>x.category==='creatives'&&x.type==='image'),videos:PORTFOLIO_MEDIA.filter(x=>x.type==='video'),ads:PORTFOLIO_MEDIA.filter(x=>x.category==='meta-ads'),workspaces:PORTFOLIO_MEDIA.filter(x=>x.category==='commerce')};
   const categories=[
     {key:'stores',title:'Supported E-commerce Stores',count:LIVE_STORES.length},
-    {key:'websites',title:'Website builds',count:WEBSITES.length},
+    {key:'websites',title:'Websites & Funnels',count:WEBSITES.length},
     {key:'workspaces',title:'Online store workspaces',items:groups.workspaces},
     {key:'graphics',title:'Social graphics',items:groups.graphics},
     {key:'videos',title:'Product videos',items:groups.videos},
-    {key:'ads',title:'Meta ads',items:groups.ads,role:0},
+    {key:'ads',title:'Meta ads',items:groups.ads},
     {key:'automation',title:'Automations',count:PROJECTS.length},
     {key:'google-ads',title:'Google ads',count:0,empty:'No supplied Google ads work yet.'},
     {key:'klaviyo',title:'Klaviyo',count:1,role:7},
@@ -47,7 +48,24 @@
     document.querySelector('#gallery-title').textContent=x.title;
     const stage=document.querySelector('#gallery-stage');
     stage.innerHTML=x.type==='video'?'<video class="media-full" controls playsinline preload="none" poster="'+esc(x.poster)+'" aria-label="'+esc(x.title)+'"><source src="'+esc(x.derivative)+'" type="video/mp4"></video>':'<img class="media-full" src="'+esc(x.derivative)+'" alt="'+esc(x.title)+'">';
-    const img=stage.querySelector('img');if(img){const fit=()=>{img.style.width='min(100%, '+img.naturalWidth+'px)';};img.addEventListener('load',fit,{once:true});if(img.complete)fit();}
+    const element=stage.querySelector('.media-full');
+    const fit=()=>{
+      if(!element.isConnected)return;
+      const width=element.naturalWidth||element.videoWidth||x.width||640;
+      const height=element.naturalHeight||element.videoHeight||x.height||640;
+      const ratio=width/height, mobile=innerWidth<=700, gutter=mobile?56:72, chrome=mobile?16:24;
+      // Small square originals may be moderately enlarged; no new detail is implied.
+      const square=ratio>=.85&&ratio<=1.18;
+      const ceiling=square?Math.min(640,width*2.5):width;
+      const availableHeight=Math.max(100,innerHeight-190);
+      const paintedWidth=Math.min(ceiling,innerWidth-(mobile?8:24)-gutter-chrome,availableHeight*ratio,1540-gutter-chrome);
+      dialog.style.setProperty('--media-dialog-width',(paintedWidth+gutter+chrome)+'px');
+      stage.style.height=(paintedWidth/ratio)+'px';
+      dialog.dataset.mediaShape=square?'square':ratio<.85?'portrait':'wide';
+    };
+    element.addEventListener(x.type==='video'?'loadedmetadata':'load',fit,{once:true});
+    fit();
+    dialog._fitMedia=fit;
     document.querySelectorAll('[data-gallery-index]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
     document.querySelector('[data-gallery-index="'+active+'"]').scrollIntoView({block:'nearest',inline:'nearest'});
   }
@@ -59,7 +77,8 @@
     document.querySelector('#media-next').onclick=()=>moveMedia(1);
     document.querySelectorAll('[data-gallery-index]').forEach(b=>b.onclick=()=>{active=Number(b.dataset.galleryIndex);renderMedia();});renderMedia();
   }
-  dialog.addEventListener('close',stopVideo);
+  dialog.addEventListener('close',()=>{stopVideo();dialog._fitMedia=null;});
+  window.addEventListener('resize',()=>{if(dialog.open&&dialog._fitMedia)dialog._fitMedia();});
   dialog.addEventListener('keydown',e=>{if(!dialog.querySelector('.media-detail')||e.target.tagName==='VIDEO'||!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();moveMedia(e.key==='ArrowRight'?1:-1);});
   function renderPage(){
     const c=categories.find(c=>c.key===current),items=c.items;
@@ -76,10 +95,10 @@
     const commerce=panel.querySelector('[data-category="commerce"]');
     commerce.querySelector('.live-store-showcase').hidden=key!=='stores';
     commerce.querySelector('.feature').hidden=key!=='design';document.querySelector('#role-grid').hidden=c.role===undefined;
-    document.querySelectorAll('.role-card').forEach((card,i)=>card.hidden=i!==c.role);
+    document.querySelectorAll('.role-card').forEach(card=>card.hidden=card.dataset.role!==ROLES[c.role]?.title);
 
     workflowNote.hidden=c.role===undefined;
-    workflowNote.textContent=key==='klaviyo'?'Illustrative email lifecycle demo. Not a deployed Klaviyo campaign.':'Illustrative workflow demo. Not client results.';
+    workflowNote.textContent=c.role===undefined?'':key==='klaviyo'?'Illustrative email lifecycle demo. Not a deployed Klaviyo campaign.':'Illustrative workflow demo. Not client results.';
     emptyState.hidden=!c.empty;emptyState.textContent=c.empty||'';
     media.hidden=!c.items;if(c.items)renderPage();
     document.querySelector('#explorer-title').textContent=c.title;
@@ -95,9 +114,7 @@
   function syncStore(){selected=groups.workspaces.find(x=>x.store===document.querySelector('#store-title').textContent);view.hidden=!selected;view.textContent='View Online store workspace';}
   new MutationObserver(syncStore).observe(document.querySelector('#store-title'),{childList:true,characterData:true,subtree:true});syncStore();
   view.onclick=()=>{if(selected)openGallery(groups.workspaces,groups.workspaces.indexOf(selected));};
-  // Existing website descriptions and destinations belong in a deliberate detail view.
-  document.querySelector('#website-grid').innerHTML=WEBSITES.map((w,i)=>'<button class="sample-card website-sample" type="button" data-website="'+i+'"><span class="sample-preview"><img src="../'+esc(w.img)+'" alt="" loading="lazy"></span><span class="sample-title">'+esc(w.title)+'</span><span class="sample-kind">'+esc(w.tag)+'</span></button>').join('');
-  document.querySelectorAll('[data-website]').forEach(b=>b.onclick=()=>{const w=WEBSITES[Number(b.dataset.website)];openDetail('<h2 id="dialog-title">'+esc(w.title)+'</h2><img class="expanded-image" src="../'+esc(w.img)+'" alt="'+esc(w.title)+' website preview"><p>'+esc(w.desc)+'</p><div class="website-detail-links">'+w.links.map(l=>'<a class="text-link" href="'+esc(l[1])+'" target="_blank" rel="noopener">Open '+esc(l[0].replace(/^Open |^Explore the build$/g,'' )||'website')+'</a>').join('')+'</div>');});
+  // Homepage-derived website/funnel showcases are mounted by website-showcase.js.
   const commerce=panel.querySelector('[data-category="commerce"]');
 
   const workflowNote=document.createElement('p');workflowNote.className='workflow-note';commerce.prepend(workflowNote);
