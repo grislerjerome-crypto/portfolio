@@ -89,3 +89,26 @@ video.media-full{height:auto;max-height:calc(94dvh - 150px);width:100%}
 #detail-dialog:has(.media-detail){width:var(--media-dialog-width,640px)}
 #gallery-stage{min-height:0;box-sizing:content-box}
 #gallery-stage .media-full{width:100%;height:100%;max-height:100%;object-fit:contain}
+
+.sample-open{flex:1;gap:0}
+.sample-open .sample-description{min-height:4.8em;margin-bottom:14px}
+.sample-status{justify-self:start;padding:3px 8px;border:1px solid var(--panel-border);border-radius:5px;color:var(--cyan);font:10px/1.5 var(--mono)}
+/* Use the viewport for the work, with only responsive edge gutters. */
+main.wrap{width:100%;max-width:none;padding-inline:clamp(12px,2vw,36px)}
+.sample-open{display:flex;flex-direction:column;align-items:stretch;width:100%;padding:0;border:0;border-radius:0;background:transparent;text-align:left;color:inherit;font:inherit}
+.sample-open:hover{background:transparent}
+.sample-open:focus-visible,.gallery-thumbnails button:focus-visible,.media-lightbox-controls button:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
+.sample-title{display:block;min-height:2.8em}
+.sample-metadata,.sample-description,.sample-fact,.sample-provenance{display:block;margin:12px 15px 0;font:13px/1.6 var(--font);color:var(--muted);overflow-wrap:anywhere}
+.sample-metadata{display:grid;gap:4px;font-size:12px}
+.sample-metadata strong,.sample-fact strong{color:var(--txt);font-weight:500}
+.sample-provenance{margin-top:auto;padding-top:12px;font:10px/1.5 var(--mono);color:var(--cyan)}
+#library[data-view=ads] .sample-preview{height:clamp(180px,16vw,280px);padding:10px}
+#library[data-view=ads] .sample-preview img{width:100%!important;height:100%;max-height:100%!important;object-fit:contain}
+.gallery-description{padding:4px 12px 12px}
+.gallery-description:empty{display:none}
+.gallery-description .sample-metadata{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery-description :is(.sample-metadata,.sample-description,.sample-fact,.sample-provenance){margin-inline:0}
+#detail-dialog:has(.media-detail) .dialog-bar{position:sticky;top:0;background:var(--bg-2);z-index:2}
+@media(max-width:700px){#library[data-view=ads] .sample-grid{grid-template-columns:minmax(0,1fr)}#library[data-view=ads] .sample-preview{height:220px}.gallery-description .sample-metadata{grid-template-columns:1fr}.sample-metadata,.sample-description,.sample-fact,.sample-provenance{margin-inline:11px}}
+
