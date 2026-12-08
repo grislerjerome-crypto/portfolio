@@ -11,16 +11,16 @@
     {key:'videos',title:'Product videos',items:groups.videos},
     {key:'ads',title:'Meta ads',items:groups.ads},
     {key:'automation',title:'Automations',count:PROJECTS.length},
-    {key:'google-ads',title:'Google ads',count:0,empty:'No supplied Google ads work yet.'},
-    {key:'klaviyo',title:'Klaviyo',count:1,role:7},
-    {key:'reporting',title:'Reporting',count:1,role:8},
-    {key:'listings',title:'Product listings',count:1,role:3},
-    {key:'inventory',title:'Inventory',count:1,role:4},
+    {key:'google-ads',title:'Google Ads & Merchant Center',items:PORTFOLIO_MEDIA.filter(x=>x.category==='google-ads')},
+    {key:'klaviyo',title:'Klaviyo',items:PORTFOLIO_MEDIA.filter(x=>x.category==='klaviyo')},
+    {key:'reporting',title:'Reporting',items:PORTFOLIO_MEDIA.filter(x=>x.category==='reporting')},
+    {key:'listings',title:'Product listings',items:PORTFOLIO_MEDIA.filter(x=>x.category==='listings')},
+    {key:'inventory',title:'Inventory',items:PORTFOLIO_MEDIA.filter(x=>x.category==='inventory')},
     {key:'fulfillment',title:'Order fulfillment',count:1,role:5},
     {key:'support',title:'Customer support',count:1,role:2},
     {key:'returns',title:'Returns/refunds',count:1,role:6},
     {key:'management',title:'Store management',count:1,role:1},
-    {key:'design',title:'Shopify design',count:1},
+    {key:'design',title:'Shopify design',items:PORTFOLIO_MEDIA.filter(x=>x.category==='design')},
     {key:'logistics',title:'Logistics',count:LANES.length}
   ];
   const nav=library.querySelector('.filters');
@@ -39,10 +39,11 @@
   const original=[...library.querySelectorAll('.category-section[data-category]')];
   original.forEach(s=>panel.append(s));
   library.querySelector('.sample-placeholder-grid').remove();
-  const media=document.createElement('section');media.className='explorer-media';panel.append(media);library.append(panel);
+  const media=document.createElement('section');media.className='explorer-media';panel.insertBefore(media,original[0]);library.append(panel);
   let collection=[],active=0,current='stores',page=0;
   const pageSize=6;
   function sampleDescription(x,compact=false){
+    if(x.batch==='supplied13')return '<span class="sample-description">'+esc(x.description)+'</span>';
     if(compact && x.description)return '<span class="sample-metadata"><strong>'+esc(x.client)+'</strong><span class="sample-status">'+esc(x.status)+'</span></span><span class="sample-description">'+esc(x.description)+'</span><span class="sample-provenance">View screenshot and details</span>';
     if(!x.description)return x.category==='meta-ads'?'<span class="sample-description">'+(String(x.id).startsWith('odda-draft')?'Archived ODDA draft preview. Not evidence of published delivery or results.':'Archived advertising creative. Campaign dates and performance are not supplied.')+'</span>':'';
     return '<span class="sample-metadata">'+[['Client',x.client],['Date',x.date],['Tool',x.tool],['Status',x.status]].map(([label,value])=>'<span><strong>'+label+':</strong> '+esc(value)+'</span>').join('')+'</span><span class="sample-description">'+esc(x.description)+'</span><span class="sample-fact"><strong>Key detail:</strong> '+esc(x.detail)+'</span><span class="sample-provenance">'+esc(x.provenance)+'</span>';
@@ -63,9 +64,9 @@
       // Small square originals may be moderately enlarged; no new detail is implied.
       const square=ratio>=.85&&ratio<=1.18;
       const ceiling=square?Math.min(640,width*2.5):width;
-      const availableHeight=Math.max(100,innerHeight-(x.description?350:190));
+      const availableHeight=Math.max(100,innerHeight-(x.description?(x.batch==='supplied13'?280:350):190));
       const paintedWidth=Math.min(ceiling,innerWidth-(mobile?8:24)-gutter-chrome,availableHeight*ratio,1540-gutter-chrome);
-      dialog.style.setProperty('--media-dialog-width',Math.max(x.description?Math.min(860,innerWidth-24):0,paintedWidth+gutter+chrome)+'px');
+      dialog.style.setProperty('--media-dialog-width',Math.max(x.description?Math.min(x.batch==='supplied13'?(ratio<.85?460:640):860,innerWidth-24):0,paintedWidth+gutter+chrome)+'px');
       stage.style.height=(paintedWidth/ratio)+'px';
       dialog.dataset.mediaShape=square?'square':ratio<.85?'portrait':'wide';
     };
@@ -90,7 +91,7 @@
   function renderPage(){
     const c=categories.find(c=>c.key===current),items=c.items;
     media.innerHTML='<div class="sample-grid">'+items.slice(page*pageSize,(page+1)*pageSize).map((x,i)=>'<article class="sample-card"><button type="button" class="sample-open" data-media-index="'+(page*pageSize+i)+'" aria-label="View '+esc(x.title)+'"><span class="sample-preview"><img src="'+esc(x.poster||x.derivative)+'" alt="" loading="lazy"></span><span class="sample-title">'+esc(x.title)+'</span>'+sampleDescription(x,true)+'</button></article>').join('')+'</div>'+(items.length>pageSize?'<div class="explorer-pagination"><button type="button" data-page="-1" '+(page===0?'disabled':'')+'>Previous</button><span aria-live="polite">'+(page*pageSize+1)+' to '+Math.min((page+1)*pageSize,items.length)+' of '+items.length+'</span><button type="button" data-page="1" '+((page+1)*pageSize>=items.length?'disabled':'')+'>Next</button></div>':'');
-    media.querySelectorAll('img').forEach(img=>{const fit=()=>{img.style.width='min(100%, '+img.naturalWidth+'px)';img.style.maxHeight=Math.min(img.naturalHeight,180)+'px';};img.onload=fit;if(img.complete)fit();});
+    media.querySelectorAll('img').forEach(img=>{const fit=()=>{img.style.width='min(100%, '+img.naturalWidth+'px)';img.style.maxHeight=Math.min(img.naturalHeight,180)+'px';if(items[0]?.batch==='supplied13')img.style.maxHeight='100%';};img.onload=fit;if(img.complete)fit();});
     media.querySelectorAll('[data-media-index]').forEach(b=>b.onclick=()=>openGallery(items,Number(b.dataset.mediaIndex)));
     media.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{page+=Number(b.dataset.page);const direction=b.dataset.page;renderPage();const next=media.querySelector('[data-page="'+direction+'"]');(next.disabled?media.querySelector('[data-page]:not([disabled])'):next).focus({preventScroll:true});});
   }
@@ -101,7 +102,7 @@
     original.forEach(s=>s.hidden=s.dataset.category!==((key==='stores'||key==='design'||c.role!==undefined)?'commerce':key));
     const commerce=panel.querySelector('[data-category="commerce"]');
     commerce.querySelector('.live-store-showcase').hidden=key!=='stores';
-    commerce.querySelector('.feature').hidden=key!=='design';document.querySelector('#role-grid').hidden=c.role===undefined;
+    commerce.querySelector('.feature').hidden=key!=='design'||!!c.items;document.querySelector('#role-grid').hidden=c.role===undefined;
     document.querySelectorAll('.role-card').forEach(card=>card.hidden=card.dataset.role!==ROLES[c.role]?.title);
 
     workflowNote.hidden=c.role===undefined;
