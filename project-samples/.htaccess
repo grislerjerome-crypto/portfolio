@@ -1,0 +1,3 @@
+# Temporarily keep the sample library and its direct assets off the public site.
+RewriteEngine On
+RewriteRule ^ - [R=404,L]
